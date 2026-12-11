@@ -21,6 +21,9 @@ jobs:
         php: ["7.4", "8.1", "8.3", "8.4"]
     container: php:${{ matrix.php }}-cli
     steps:
+      # Without git, checkout downloads the release archive, which leaves out
+      # tests/ (export-ignore in .gitattributes).
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
