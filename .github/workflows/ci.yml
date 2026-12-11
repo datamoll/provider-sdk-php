@@ -19,16 +19,17 @@ jobs:
       fail-fast: false
       matrix:
         php: ["7.4", "8.1", "8.3", "8.4"]
-    container: php:${{ matrix.php }}-cli
     steps:
-      # Without git, checkout downloads the release archive, which leaves out
-      # tests/ (export-ignore in .gitattributes).
-      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates
+      # Checked out on the runner: the php images lack git (and 7.4's Debian
+      # has no package archive left), and without git checkout downloads the
+      # release archive, which leaves out tests/ (export-ignore).
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-      - run: php tests/run.php
-      - run: php tests/transport_smoke.php
+      - name: Tests on PHP ${{ matrix.php }}
+        run: >-
+          docker run --rm -v "$PWD":/sdk -w /sdk php:${{ matrix.php }}-cli
+          sh -c "php tests/run.php && php tests/transport_smoke.php"
       - name: VERSION equals the tag
         if: startsWith(github.ref, 'refs/tags/v')
         run: test "v$(cat VERSION)" = "$GITHUB_REF_NAME"
