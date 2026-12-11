@@ -1,0 +1,5 @@
+# Keep the Composer download to what a partner backend needs.
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/tests export-ignore
