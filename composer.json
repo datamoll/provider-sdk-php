@@ -1,0 +1,43 @@
+{
+  "name": "datamoll/provider-sdk",
+  "description": "Official Datamoll Provider API SDK for PHP backends.",
+  "type": "library",
+  "license": "MIT",
+  "homepage": "https://docs.datamollcore.com/sdk/",
+  "authors": [
+    {
+      "name": "Datamoll",
+      "homepage": "https://datamoll.com"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Datamoll\\Provider\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Datamoll\\Provider\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/run.php",
+    "test:transport": "php tests/transport_smoke.php"
+  },
+  "keywords": [
+    "datamoll",
+    "provider-api",
+    "sdk",
+    "digital-goods",
+    "composer"
+  ],
+  "support": {
+    "docs": "https://docs.datamollcore.com/sdk/",
+    "source": "https://github.com/datamoll/provider-sdk-php",
+    "issues": "https://github.com/datamoll/provider-sdk-php/issues"
+  }
+}
